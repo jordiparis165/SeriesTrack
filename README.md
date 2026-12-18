@@ -2,14 +2,15 @@
 
 Application Android de découverte de séries, réalisée en Kotlin avec Jetpack Compose et l’API publique [EpisoDate](https://www.episodate.com/api). L’application utilise le réseau et ne prévoit pas de mode hors ligne.
 
-## Membres et remise
+## Binôme et livrables
 
-- Binôme : **à compléter par les membres**.
-- Répartition du travail : **à compléter selon les contributions réelles**.
+- **Jordi Paris** et **Armand Jurkowski**.
+- **Organisation du travail :** le projet a été mené principalement ensemble, de l’analyse de l’énoncé à la mise au point de l’application et de sa présentation. Les choix, les fonctionnalités et les vérifications ont été revus en binôme.
+- [Rapport de projet](docs/rapport.md) : objectifs, architecture, fonctionnement et vérifications.
 - Captures d’écran réalisées sur l’émulateur : [liste](docs/captures/liste.png), [recherche](docs/captures/recherche.png), [fiche](docs/captures/fiche.png).
 - [Vidéo de démonstration avec repères visuels](docs/SeriesTrack-demo-amelioree.mp4) : capture silencieuse de 2 min 08 sur émulateur présentant les principaux parcours. Le [script de présentation synchronisé](docs/script-presentation.md) accompagne l’enregistrement des voix. La [capture originale](docs/SeriesTrack-demo.mp4) reste disponible.
 - [Télécharger l’APK de débogage](https://github.com/jordiparis165/SeriesTrack/releases/latest/download/SeriesTrack-debug.apk).
-- Chaque membre doit effectuer ses propres commits et pouvoir expliquer l’ensemble du code.
+- Chaque membre doit pouvoir expliquer l’ensemble du code et ses contributions.
 
 ## Compilation
 
@@ -38,8 +39,8 @@ Une activité héberge deux routes typées : `ShowList` et `ShowDetail(permalink
 
 La grille adaptative charge les séries populaires ou les résultats de recherche et ajoute les pages sans dépasser la dernière. La fiche présente les informations disponibles, le synopsis sans balises, les genres, la galerie et les épisodes par saison. Les erreurs peuvent être réessayées. Les bonus prévus sont la recherche en direct avec debounce, le rafraîchissement par geste, des animations et Hilt.
 
-## Vérifications à effectuer avant la remise
+## Vérifications et limites
 
 Le 18 décembre 2026, `lintDebug testDebugUnitTest assembleDebug` a réussi (cinq tests unitaires). Sur un émulateur Android 15 : affichage de la liste et de la fiche, recherche et recherche sans résultat, effacement, chargement des pages 2 et 3, rafraîchissement, retour, rotation, affichage des épisodes et reprise après coupure réseau ont été vérifiés. Les captures ci-dessus proviennent de cette exécution.
 
-Avant la remise, compléter les informations du binôme et s’assurer que le formateur a accès au dépôt et aux livrables. L’accès à la dernière page du catalogue complet et l’affichage sur une tablette physique n’ont pas été vérifiés manuellement.
+L’accès à la dernière page du catalogue complet et l’affichage sur une tablette physique n’ont pas été vérifiés manuellement. La vidéo est fournie sans narration ; le script permet au binôme d’enregistrer sa présentation.
