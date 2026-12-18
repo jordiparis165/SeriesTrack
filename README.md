@@ -8,7 +8,7 @@ Application Android de découverte de séries, réalisée en Kotlin avec Jetpack
 - **Organisation du travail :** le projet a été mené principalement ensemble, de l’analyse de l’énoncé à la mise au point de l’application et de sa présentation. Les choix, les fonctionnalités et les vérifications ont été revus en binôme.
 - [Rapport de projet](docs/rapport.md) : objectifs, architecture, fonctionnement et vérifications.
 - Captures d’écran réalisées sur l’émulateur : [liste](docs/captures/liste.png), [recherche](docs/captures/recherche.png), [fiche](docs/captures/fiche.png).
-- [Vidéo de démonstration avec repères visuels](docs/SeriesTrack-demo-amelioree.mp4) : capture silencieuse d’environ 2 min 04 sur émulateur présentant la nouvelle interface et les principaux parcours. Le [script de présentation synchronisé](docs/script-presentation.md) accompagne l’enregistrement des voix. La [capture précédente](docs/SeriesTrack-demo.mp4) reste disponible.
+- [Vidéo de démonstration commentée](docs/SeriesTrack-demo-narree.mp4) : capture sur émulateur avec narration et silences coupés (1 min 47). Le [script de présentation](docs/script-presentation.md) accompagne la vidéo. La [version silencieuse](docs/SeriesTrack-demo-amelioree.mp4) reste disponible.
 - [Télécharger l’APK de débogage](https://github.com/jordiparis165/SeriesTrack/releases/latest/download/SeriesTrack-debug.apk).
 - Chaque membre doit pouvoir expliquer l’ensemble du code et ses contributions.
 
@@ -43,4 +43,4 @@ La grille adaptative charge les séries populaires ou les résultats de recherch
 
 Le 18 décembre 2026, `lintDebug testDebugUnitTest assembleDebug` a réussi (cinq tests unitaires). Sur un émulateur Android 15 : affichage de la liste et de la fiche, recherche et recherche sans résultat, effacement, chargement des pages 2 et 3, rafraîchissement, retour, rotation, affichage des épisodes et reprise après coupure réseau ont été vérifiés. Les captures ci-dessus proviennent de cette exécution.
 
-L’accès à la dernière page du catalogue complet et l’affichage sur une tablette physique n’ont pas été vérifiés manuellement. La vidéo est fournie sans narration ; le script permet au binôme d’enregistrer sa présentation.
+L’accès à la dernière page du catalogue complet et l’affichage sur une tablette physique n’ont pas été vérifiés manuellement. La vidéo commentée dure 1 min 47 : un complément oral est nécessaire pour atteindre les 2 à 3 minutes demandées dans l’énoncé.

@@ -26,7 +26,7 @@ Le projet ne met en place ni base de données ni préférences. Le cache disque 
 
 La commande `lintDebug testDebugUnitTest assembleDebug` a réussi le 18 décembre 2026. Cinq tests unitaires couvrent la pagination, la fin de liste, la suppression des doublons, la recherche différée, l’annulation des anciennes recherches et la reprise de certains échecs.
 
-Sur un émulateur Android 15, les parcours suivants ont été vérifiés : liste et fiche, recherche et résultat vide, effacement, chargement des pages 2 et 3, rafraîchissement, retour, rotation, consultation des épisodes et nouvelle tentative après coupure réseau. Les [captures](captures) et la [vidéo de démonstration](SeriesTrack-demo-amelioree.mp4) proviennent de l’émulateur. La vidéo est silencieuse et un [script](script-presentation.md) est fourni pour l’enregistrement des voix.
+Sur un émulateur Android 15, les parcours suivants ont été vérifiés : liste et fiche, recherche et résultat vide, effacement, chargement des pages 2 et 3, rafraîchissement, retour, rotation, consultation des épisodes et nouvelle tentative après coupure réseau. Les [captures](captures) et la [vidéo commentée](SeriesTrack-demo-narree.mp4) proviennent de l’émulateur. Un [script](script-presentation.md) accompagne la narration. La vidéo dure 1 min 47 : un complément oral est nécessaire pour atteindre les 2 à 3 minutes demandées.
 
 La dernière page du catalogue complet et l’affichage sur une tablette physique n’ont pas été vérifiés manuellement. Les valeurs et la disponibilité de l’API peuvent évoluer.
 

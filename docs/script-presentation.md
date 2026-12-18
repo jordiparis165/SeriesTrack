@@ -1,8 +1,8 @@
 # Présentation orale — SeriesTrack
 
-**Jordi Paris et Armand Jurkowski · Durée : environ 2 min 04**
+**Jordi Paris et Armand Jurkowski · Vidéo commentée : environ 1 min 47**
 
-La vidéo est silencieuse pour vous permettre d’ajouter vos voix. Les indications de temps sont des repères : parlez naturellement et laissez quelques pauses pour suivre les images. Les rôles peuvent être intervertis.
+Ce texte est un guide : la narration enregistrée peut différer. Les repères ci-dessous correspondent à la version visuelle initiale de 2 min 04 ; la version commentée a été raccourcie à 1 min 47. Les rôles peuvent être intervertis.
 
 ## 0:00–0:12 · Introduction — Intervenant 1
 
@@ -31,3 +31,9 @@ Plus bas se trouvent une galerie d’images et la liste des épisodes regroupés
 ## 1:47–2:04 · Retour et conclusion — Intervenant 2
 
 Le bouton retour permet de retrouver la liste et d’effacer la recherche. Côté technique, l’application suit l’architecture MVVM : chaque écran observe son ViewModel, qui communique avec l’API par l’intermédiaire d’un repository. Les états de chargement et les erreurs sont pris en charge. Merci pour votre attention.
+
+## Complément proposé pour atteindre deux minutes
+
+« Nous avons aussi prévu le rafraîchissement par geste et une reprise en cas de problème réseau. Enfin, les images indisponibles et les informations manquantes disposent d’un affichage de remplacement. Ces choix rendent l’application plus agréable et plus robuste au quotidien. »
+
+Ce complément reste à enregistrer et à intégrer à la vidéo ; sa durée doit être vérifiée après montage.
