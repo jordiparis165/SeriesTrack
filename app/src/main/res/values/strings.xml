@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">SeriesTrack</string>
+    <string name="search">Rechercher une série</string>
+    <string name="clear_search">Effacer la recherche</string>
+    <string name="load_error">Impossible de charger les données.</string>
+    <string name="retry">Réessayer</string>
+    <string name="no_results">Aucune série trouvée.</string>
+    <string name="unknown">Non renseigné</string>
+    <string name="details">Fiche de la série</string>
+    <string name="back">Retour</string>
+    <string name="dates">Diffusion : %1$s – %2$s</string>
+    <string name="runtime_rating">Durée : %1$s · Note : %2$s</string>
+    <string name="minutes">%1$d min</string>
+    <string name="genres">Genres</string>
+    <string name="description">Synopsis</string>
+    <string name="next_episode">Prochain épisode</string>
+    <string name="gallery">Galerie</string>
+    <string name="gallery_image">Image de la série</string>
+    <string name="episodes">Épisodes</string>
+    <string name="no_episodes">Aucun épisode disponible.</string>
+    <string name="season">Saison %1$d</string>
+    <string name="unknown_season">Saison inconnue</string>
+    <string name="episode_name">Épisode %1$s · %2$s</string>
+    <string name="air_date_gmt">%1$s GMT</string>
+</resources>
