@@ -15,6 +15,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -48,20 +51,31 @@ import com.example.seriestrack.ui.theme.SeriesTrackTheme
     val episodesBySeason = show.episodes.orEmpty().groupBy { it.season ?: 0 }.toSortedMap()
     LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
         item {
-            AsyncImage(model = show.image, contentDescription = null, contentScale = ContentScale.Crop,
-                placeholder = painterResource(R.drawable.image_placeholder), error = painterResource(R.drawable.image_placeholder), fallback = painterResource(R.drawable.image_placeholder),
-                modifier = Modifier.fillMaxWidth().height(260.dp).background(MaterialTheme.colorScheme.surfaceVariant))
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(show.name ?: unknown, style = MaterialTheme.typography.headlineMedium)
-                Text(listOfNotNull(show.network, show.country, show.status).joinToString(" · ").ifBlank { unknown }, color = MaterialTheme.colorScheme.primary)
-                Text(stringResource(R.string.dates, show.startDate ?: unknown, show.endDate ?: unknown))
-                Text(stringResource(R.string.runtime_rating, show.runtime?.let { stringResource(R.string.minutes, it) } ?: unknown, show.rating ?: unknown))
+            Box(Modifier.fillMaxWidth().height(300.dp).background(MaterialTheme.colorScheme.surfaceVariant)) {
+                AsyncImage(model = show.image, contentDescription = null, contentScale = ContentScale.Crop,
+                    placeholder = painterResource(R.drawable.image_placeholder), error = painterResource(R.drawable.image_placeholder), fallback = painterResource(R.drawable.image_placeholder),
+                    modifier = Modifier.fillMaxSize())
+                Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xE8171D36)))))
+                Column(Modifier.align(Alignment.BottomStart).padding(20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(show.name ?: unknown, color = Color.White, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+                    Text(listOfNotNull(show.network, show.country, show.status).joinToString(" · ").ifBlank { unknown }, color = Color(0xFFE0E4FF), style = MaterialTheme.typography.bodyMedium)
+                }
+            }
+            Surface(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 16.dp), shape = RoundedCornerShape(18.dp), color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.dates, show.startDate ?: unknown, show.endDate ?: unknown), style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.runtime_rating, show.runtime?.let { stringResource(R.string.minutes, it) } ?: unknown, show.rating ?: unknown), style = MaterialTheme.typography.bodyMedium)
+                }
             }
         }
         if (!show.genres.isNullOrEmpty()) {
             item { SectionTitle(stringResource(R.string.genres)) }
             item { LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                itemsIndexed(show.genres) { _, genre -> SuggestionChip(onClick = {}, label = { Text(genre) }) }
+                itemsIndexed(show.genres) { _, genre ->
+                    Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.secondaryContainer) {
+                        Text(genre, Modifier.padding(horizontal = 14.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.onSecondaryContainer, style = MaterialTheme.typography.labelLarge)
+                    }
+                }
             } }
         }
         item {
@@ -100,7 +114,7 @@ import com.example.seriestrack.ui.theme.SeriesTrackTheme
     }
 }
 @Composable private fun SectionTitle(title: String, modifier: Modifier = Modifier) {
-    Text(title, modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp), style = MaterialTheme.typography.titleLarge)
+    Text(title, modifier.padding(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 8.dp), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
 }
 @Composable private fun EpisodeText(episode: Episode, modifier: Modifier = Modifier) {
     val unknown = stringResource(R.string.unknown)

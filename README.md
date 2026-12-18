@@ -8,7 +8,7 @@ Application Android de découverte de séries, réalisée en Kotlin avec Jetpack
 - **Organisation du travail :** le projet a été mené principalement ensemble, de l’analyse de l’énoncé à la mise au point de l’application et de sa présentation. Les choix, les fonctionnalités et les vérifications ont été revus en binôme.
 - [Rapport de projet](docs/rapport.md) : objectifs, architecture, fonctionnement et vérifications.
 - Captures d’écran réalisées sur l’émulateur : [liste](docs/captures/liste.png), [recherche](docs/captures/recherche.png), [fiche](docs/captures/fiche.png).
-- [Vidéo de démonstration avec repères visuels](docs/SeriesTrack-demo-amelioree.mp4) : capture silencieuse de 2 min 08 sur émulateur présentant les principaux parcours. Le [script de présentation synchronisé](docs/script-presentation.md) accompagne l’enregistrement des voix. La [capture originale](docs/SeriesTrack-demo.mp4) reste disponible.
+- [Vidéo de démonstration avec repères visuels](docs/SeriesTrack-demo-amelioree.mp4) : capture silencieuse d’environ 2 min 04 sur émulateur présentant la nouvelle interface et les principaux parcours. Le [script de présentation synchronisé](docs/script-presentation.md) accompagne l’enregistrement des voix. La [capture précédente](docs/SeriesTrack-demo.mp4) reste disponible.
 - [Télécharger l’APK de débogage](https://github.com/jordiparis165/SeriesTrack/releases/latest/download/SeriesTrack-debug.apk).
 - Chaque membre doit pouvoir expliquer l’ensemble du code et ses contributions.
 

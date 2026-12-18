@@ -10,9 +10,9 @@ SeriesTrack permet de découvrir les séries populaires, d’en rechercher une p
 
 ## Fonctionnement
 
-L’écran principal présente une grille adaptative de séries populaires. Chaque carte indique son titre, sa chaîne, son pays et son statut. La recherche est lancée après une courte pause dans la saisie ; l’effacer ramène aux séries populaires. Les résultats sont chargés par pages. Le ViewModel évite les appels simultanés et s’arrête au nombre de pages indiqué par l’API.
+L’écran principal présente une grille adaptative de séries populaires sous un bandeau de recherche. Chaque carte indique son titre, sa chaîne, son pays et son statut. La recherche est lancée après une courte pause dans la saisie ; l’effacer ramène aux séries populaires. Les résultats sont chargés par pages. Le ViewModel évite les appels simultanés et s’arrête au nombre de pages indiqué par l’API.
 
-Un appui sur une carte ouvre la fiche correspondante. Celle-ci affiche les informations disponibles, le synopsis sans balises HTML, les genres, une galerie, le prochain épisode lorsqu’il est annoncé, et les épisodes regroupés par saison. Les en-têtes restent visibles pendant le défilement. Les écrans présentent des états de chargement et d’erreur, avec possibilité de réessayer ; les données et images absentes ont un affichage de remplacement.
+Un appui sur une carte ouvre la fiche correspondante, avec un visuel principal et un résumé des informations de diffusion. Elle affiche le synopsis sans balises HTML, les genres, une galerie, le prochain épisode lorsqu’il est annoncé, et les épisodes regroupés par saison. Les en-têtes restent visibles pendant le défilement. Les écrans présentent des états de chargement et d’erreur, avec possibilité de réessayer ; les données et images absentes ont un affichage de remplacement.
 
 ## Architecture et choix techniques
 
