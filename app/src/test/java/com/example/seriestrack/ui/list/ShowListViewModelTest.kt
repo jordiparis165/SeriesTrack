@@ -63,11 +63,42 @@ class ShowListViewModelTest {
         assertEquals(2, (vm.state.value as ShowListUiState.Success).page)
     }
 
+    @Test fun submittingAnInFlightSearchDoesNotDuplicateTheRequest() = runTest(dispatcher) {
+        val vm = ShowListViewModel(ShowRepository(api))
+        advanceUntilIdle()
+        vm.setQuery("slow")
+        advanceTimeBy(401); runCurrent()
+        vm.submit(); runCurrent()
+        assertEquals(1, api.calls.count { it == "slow:1" })
+        advanceUntilIdle()
+        assertEquals("slow", (vm.state.value as ShowListUiState.Success).shows.single().name)
+    }
+
+    @Test fun failedRefreshDuringPaginationCanBeRetried() = runTest(dispatcher) {
+        val vm = ShowListViewModel(ShowRepository(api))
+        advanceUntilIdle()
+        api.slowPage = true
+        vm.loadNext(); runCurrent()
+        api.failFirstPageOnce = true
+        vm.refresh(); advanceUntilIdle()
+        val failed = vm.state.value as ShowListUiState.Success
+        assertTrue(failed.refreshError)
+        assertFalse(failed.loadingMore)
+        vm.retry(); advanceUntilIdle()
+        val recovered = vm.state.value as ShowListUiState.Success
+        assertFalse(recovered.refreshError)
+        assertEquals(1, recovered.page)
+    }
+
     private class FakeApi : EpisodateApi {
         val calls = mutableListOf<String>()
         var failPageOnce = false
+        var failFirstPageOnce = false
+        var slowPage = false
         override suspend fun getPopular(page: Int): ShowListResponse {
             calls += "popular:$page"
+            if (page == 1 && failFirstPageOnce) { failFirstPageOnce = false; error("offline") }
+            if (page == 2 && slowPage) delay(5_000)
             if (page == 2 && failPageOnce) { failPageOnce = false; error("offline") }
             return ShowListResponse(page = page, pages = 2, shows = if (page == 1) listOf(TvShow(id = 1)) else listOf(TvShow(id = 1), TvShow(id = 2)))
         }

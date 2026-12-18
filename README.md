@@ -40,6 +40,6 @@ La grille adaptative charge les séries populaires ou les résultats de recherch
 
 ## Vérifications à effectuer avant la remise
 
-Le 18 décembre 2026, `lintDebug testDebugUnitTest assembleDebug` a réussi (trois tests unitaires). Sur un émulateur Android 15 : affichage de la liste et de la fiche, recherche et recherche sans résultat, effacement, chargement des pages 2 et 3, rafraîchissement, retour, rotation, affichage des épisodes et reprise après coupure réseau ont été vérifiés. Les captures ci-dessus proviennent de cette exécution.
+Le 18 décembre 2026, `lintDebug testDebugUnitTest assembleDebug` a réussi (cinq tests unitaires). Sur un émulateur Android 15 : affichage de la liste et de la fiche, recherche et recherche sans résultat, effacement, chargement des pages 2 et 3, rafraîchissement, retour, rotation, affichage des épisodes et reprise après coupure réseau ont été vérifiés. Les captures ci-dessus proviennent de cette exécution.
 
 Avant la remise, compléter les informations du binôme et s’assurer que le formateur a accès au dépôt et aux livrables. L’accès à la dernière page du catalogue complet et l’affichage sur une tablette physique n’ont pas été vérifiés manuellement.

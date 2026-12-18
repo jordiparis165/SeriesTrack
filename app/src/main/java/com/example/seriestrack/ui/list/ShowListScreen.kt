@@ -64,7 +64,7 @@ import kotlinx.coroutines.flow.filter
                             Box(Modifier.fillMaxWidth().padding(32.dp), contentAlignment = Alignment.Center) { Text(stringResource(R.string.no_results)) }
                         }
                         items(state.shows, key = { it.id }) { show ->
-                            ShowCard(show, onClick = { show.permalink?.takeIf(String::isNotBlank)?.let(onShowClick) })
+                            ShowCard(show, onClick = { show.permalink?.takeIf(String::isNotBlank)?.let(onShowClick) }, modifier = Modifier.animateItem())
                         }
                         item(span = { GridItemSpan(maxLineSpan) }) {
                             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {

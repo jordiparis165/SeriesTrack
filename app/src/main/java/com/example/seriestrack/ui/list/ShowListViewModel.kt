@@ -49,9 +49,10 @@ class ShowListViewModel @Inject constructor(private val repository: ShowReposito
         }
     }
     fun submit() {
+        val hasPendingDebounce = debounce?.isActive == true
         debounce?.cancel()
         val normalized = _query.value.trim()
-        if (normalized != activeQuery || _state.value is ShowListUiState.Loading) loadFirst(normalized)
+        if (hasPendingDebounce || normalized != activeQuery || _state.value is ShowListUiState.Error) loadFirst(normalized)
     }
     fun refresh() { debounce?.cancel(); loadFirst(_query.value.trim(), true) }
     fun retry() {
@@ -71,7 +72,7 @@ class ShowListViewModel @Inject constructor(private val repository: ShowReposito
             if (token != generation) return@launch
             _state.value = result.fold(
                 onSuccess = { ShowListUiState.Success(it.shows.orEmpty().distinctBy(TvShow::id), it.page, it.pages) },
-                onFailure = { if (refresh && previous != null) previous.copy(refreshing = false, refreshError = true) else ShowListUiState.Error() }
+                onFailure = { if (refresh && previous != null) previous.copy(refreshing = false, loadingMore = false, pageError = false, refreshError = true) else ShowListUiState.Error() }
             )
         }
     }
