@@ -1,6 +1,7 @@
 # Rapport de projet — SeriesTrack
 
-**Binôme :** Jordi Paris et Armand Jurkowski  
+**Binôme :** Jordi Paris et Armand Jurkowski
+
 **Projet :** application Android en Jetpack Compose, alimentée par l’API EpisoDate.
 
 ## Objectif et organisation
